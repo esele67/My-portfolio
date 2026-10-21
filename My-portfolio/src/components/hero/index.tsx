@@ -252,7 +252,7 @@ const Hero = () => {
                         }}
                       />
                       <Image
-                        src="/assets/me.jpg"
+                        src="/assets/Esele.jpg"
                         alt="Esele Andrew - Developer"
                         width={320}
                         height={320}
