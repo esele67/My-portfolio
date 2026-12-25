@@ -173,7 +173,7 @@ const About = () => {
                 location="Lafia, Nigeria"
                 period="October 2026 – Present"
                 description="Assigned to develop EasyBuy4Me, a full-stack group-buying e-commerce platform. Responsible for building its frontend and backend, implementing product and purchasing group management, developing member contribution and withdrawal workflows, integrating Paystack payments, and building order and delivery management features. Also developed role-based dashboards for administrators, group leaders, and members."
-                techStack="React.js, Node.js, Express.js, Sequelize, MySQL, TiDB Cloud, Tailwind CSS, Paystack, Cloudinary, Vercel"
+                techStack="React.js, Node.js, Express.js, Sequelize, MySQL, Tailwind CSS, Paystack, Cloudinary, Vercel"
                 delay={300}
               />
 
