@@ -166,14 +166,14 @@ const About = () => {
 
             <div className="relative space-y-8">
 
-              {/* Code Campus International */}
+              {/* O2 Innovation Hub */}
               <ExperienceCard
-                title="Project Developer / Software Development Intern"
-                company="Code Campus International"
-                location="Remote"
-                period="August 2026 - September 2026"
-                description="Designed and built Code Campus Code Arena, a full-stack coding challenge and assessment platform supporting administrators, instructors, students, and public challenge users. Developed instructor tools for challenge and question management, student workflows for timed coding attempts and automated evaluation, and an integrated code execution system for JavaScript and Python. Deployed the platform to Vercel with MySQL and email integration, and continued development and maintenance as the project developer after the internship."
-                techStack="React.js, Node.js, Express.js, MySQL, Tailwind CSS"
+                title="Full-Stack Developer"
+                company="O2 Innovation Hub"
+                location="Lafia, Nigeria"
+                period="October 2026 – Present"
+                description="Developing and maintaining full-stack web applications, taking projects from concept and interface design through backend engineering, database integration, and deployment. Built Code Arena, a coding challenge and assessment platform with dedicated experiences for administrators, instructors, students, and public challenge participants. Implemented question and challenge management, timed coding assessments, automated evaluation, and an integrated code execution system supporting JavaScript and Python. Also developed EasyBuy4Me, a group-buying e-commerce platform featuring payment integration, purchasing group management, and order and delivery workflows."
+                techStack="React.js, Node.js, Express.js, MySQL, Sequelize, TiDB, Tailwind CSS, Paystack, Vercel"
                 delay={300}
               />
 

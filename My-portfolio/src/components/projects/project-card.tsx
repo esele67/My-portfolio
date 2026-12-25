@@ -1,8 +1,11 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { Project } from "@/utils/types.utils";
 import { ExternalLink, Github, User, Building2, ChevronLeft, ChevronRight } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
+
+// Time each slide stays on screen before moving to the next
+const SLIDE_INTERVAL_MS = 3500;
 
 const ProjectCard = ({
   project,
@@ -16,6 +19,18 @@ const ProjectCard = ({
   const images = project.images && project.images.length > 0 ? project.images : [project.image];
   const hasMultipleImages = images.length > 1;
   const [currentImage, setCurrentImage] = useState<number>(0);
+
+  // Auto-play. The timer restarts whenever the slide changes,
+  // so a manual click still gets the full interval.
+  useEffect(() => {
+    if (!isVisible || !hasMultipleImages) return;
+
+    const timer = setTimeout(() => {
+      setCurrentImage((prev) => (prev + 1) % images.length);
+    }, SLIDE_INTERVAL_MS);
+
+    return () => clearTimeout(timer);
+  }, [currentImage, isVisible, hasMultipleImages, images.length]);
 
   const goToPrev = (e: React.MouseEvent) => {
     e.preventDefault();
@@ -47,13 +62,24 @@ const ProjectCard = ({
       <div className="relative h-64 overflow-hidden">
         <div className="absolute inset-0 bg-gradient-to-t from-black/20 via-transparent to-transparent z-10 opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
 
-        <Image
-          src={images[currentImage]}
-          alt={`${project.title} - screenshot ${currentImage + 1}`}
-          height={400}
-          width={400}
-          className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
-        />
+        {/* Sliding track */}
+        <div
+          className="flex h-full transition-transform duration-700 ease-in-out motion-reduce:transition-none"
+          style={{ transform: `translateX(-${currentImage * 100}%)` }}
+        >
+          {images.map((src, slideIndex) => (
+            <div key={src} className="w-full h-full flex-shrink-0 overflow-hidden">
+              <Image
+                src={src}
+                alt={`${project.title} - screenshot ${slideIndex + 1}`}
+                height={400}
+                width={400}
+                loading="eager"
+                className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
+              />
+            </div>
+          ))}
+        </div>
 
         {hasMultipleImages && (
           <>
@@ -113,19 +139,23 @@ const ProjectCard = ({
         </div>
 
         <div className="absolute top-4 right-4 z-20 flex space-x-2 opacity-0 group-hover:opacity-100 transition-all duration-300 transform translate-y-2 group-hover:translate-y-0">
-          <Link
-            href={project.link}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="p-2 bg-white/90 backdrop-blur-sm rounded-lg hover:bg-white transition-all duration-200 hover:scale-110 shadow-lg"
-          >
-            <ExternalLink size={16} className="text-indigo-600" />
-          </Link>
+          {project.link && (
+            <Link
+              href={project.link}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Open project"
+              className="p-2 bg-white/90 backdrop-blur-sm rounded-lg hover:bg-white transition-all duration-200 hover:scale-110 shadow-lg"
+            >
+              <ExternalLink size={16} className="text-indigo-600" />
+            </Link>
+          )}
           {project.github && (
             <Link
               href={project.github}
               target="_blank"
               rel="noopener noreferrer"
+              aria-label="Open GitHub repository"
               className="p-2 bg-white/90 backdrop-blur-sm rounded-lg hover:bg-white transition-all duration-200 hover:scale-110 shadow-lg"
             >
               <Github size={16} className="text-gray-700" />
@@ -170,21 +200,24 @@ const ProjectCard = ({
         </div>
 
         <div className="flex items-center justify-between">
-          <Link
-            href={project.link}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="group/link text-indigo-600 hover:text-indigo-800 font-semibold flex items-center transition-all duration-200"
-          >
-            View Project
-            <ExternalLink size={16} className="ml-2 group-hover/link:translate-x-1 group-hover/link:-translate-y-1 transition-transform duration-200" />
-          </Link>
+          {project.link && (
+            <Link
+              href={project.link}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="group/link text-indigo-600 hover:text-indigo-800 font-semibold flex items-center transition-all duration-200"
+            >
+              View Project
+              <ExternalLink size={16} className="ml-2 group-hover/link:translate-x-1 group-hover/link:-translate-y-1 transition-transform duration-200" />
+            </Link>
+          )}
 
           {project.github && (
             <Link
               href={project.github}
               target="_blank"
               rel="noopener noreferrer"
+              aria-label="Open GitHub repository"
               className="text-gray-600 hover:text-gray-800 transition-colors duration-200 hover:scale-110"
             >
               <Github size={20} />

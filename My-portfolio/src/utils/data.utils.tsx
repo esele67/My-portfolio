@@ -103,6 +103,46 @@ export const skills: Skill[] = [
 
 export const projects: Project[] = [
   {
+    title: "EasyBuy4Me – Group Buying E-commerce Platform",
+    description:
+      "A full-stack e-commerce platform that makes products more affordable through coordinated group purchases. Built a complete purchasing ecosystem where users can discover products, join or create purchasing groups, make individual contributions, and track orders through delivery. The platform features dedicated administration and group leader dashboards, group approval workflows, payment processing with Paystack, withdrawal and member replacement management, and end-to-end order and delivery tracking. Designed to handle the complexities of group purchasing, including membership management, payment verification, and group-level pricing.",
+    image: "/easy1.png",
+    images: ["/easy1.png", "/easy2.png", "/easy3.png", "/easy4.png"],
+    // Add the live URL here to show the "View Project" links
+    link: "https://easybuy4me-backend.vercel.app/",
+    tech: [
+      "React.js",
+      "Node.js",
+      "Express.js",
+      "Sequelize",
+      "MySQL",
+      "TiDB Cloud",
+      "Paystack",
+      "Cloudinary",
+      "Tailwind CSS",
+      "Vercel",
+    ],
+    isPersonal: false,
+  },
+
+  {
+    title: "Code Arena – Coding Challenge & Assessment Platform",
+    description:
+      "A full-stack coding and assessment platform designed to help developers strengthen their programming skills through practical challenges, timed assessments, and competitive coding experiences. Features dedicated dashboards for administrators, instructors, students, and challenge participants, alongside question and challenge management, automated code evaluation, JavaScript and Python execution, coding competitions, and live leaderboards. Built to support structured learning, skill assessment, and competitive programming in one integrated environment.",
+    image: "/assets/projects/code-arena.png",
+    images: ["/assets/projects/code-arena.png", "/cd1.png", "/cd2.png"],
+    link: "https://code-campus-code-arena.vercel.app/",
+    tech: [
+      "React.js",
+      "Node.js",
+      "Express.js",
+      "MySQL",
+      "Tailwind CSS",
+    ],
+    isPersonal: false,
+  },
+
+  {
     title: "Seed Faith Basic School Result Management Portal",
     description:
       "A production school-management platform handling everything from student records to result publishing. It runs distinct dashboards for administrators, form masters, principals, and parents, with automated result compilation, approval workflows, PDF report generation, and real-time announcements.",
@@ -121,22 +161,6 @@ export const projects: Project[] = [
       "Tailwind CSS",
       "Puppeteer",
       "Cloudinary",
-    ],
-    isPersonal: false,
-  },
-
-  {
-    title: "Code Campus Code Arena",
-    description:
-      "A coding challenge and competition platform built for Code Campus, allowing students to practice programming challenges, submit solutions, participate in coding battles, and compete through a live leaderboard.",
-    image: "/assets/projects/code-arena.png",
-    link: "https://code-campus-code-arena.vercel.app/",
-    tech: [
-      "React.js",
-      "Node.js",
-      "Express.js",
-      "MySQL",
-      "Tailwind CSS",
     ],
     isPersonal: false,
   },
