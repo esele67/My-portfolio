@@ -168,7 +168,7 @@ const About = () => {
 
               {/* O2 Innovation Hub */}
               <ExperienceCard
-                title="Full-Stack Developer"
+                title="Full-Stack Developer Intern"
                 company="O2 Innovation Hub"
                 location="Lafia, Nigeria"
                 period="October 2026 – Present"
