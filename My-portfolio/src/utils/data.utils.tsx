@@ -105,11 +105,10 @@ export const projects: Project[] = [
   {
     title: "EasyBuy4Me – Group Buying E-commerce Platform",
     description:
-      "A full-stack e-commerce platform that makes products more affordable through coordinated group purchases. Built a complete purchasing ecosystem where users can discover products, join or create purchasing groups, make individual contributions, and track orders through delivery. The platform features dedicated administration and group leader dashboards, group approval workflows, payment processing with Paystack, withdrawal and member replacement management, and end-to-end order and delivery tracking. Designed to handle the complexities of group purchasing, including membership management, payment verification, and group-level pricing.",
-    image: "/easy1.png",
-    images: ["/easy1.png", "/easy2.png", "/easy3.png", "/easy4.png"],
-    // Add the live URL here to show the "View Project" links
-    link: "https://easybuy4me-backend.vercel.app/",
+      "A full-stack e-commerce platform that enables customers to access better prices through coordinated group purchases. Developed purchasing workflows covering product discovery, group creation, member contributions, payment verification, withdrawals, and order tracking. Features dedicated admin and group leader dashboards, Paystack integration, and delivery management.",
+    image: "/assets/projects/easy1.png",
+    images: ["/assets/projects/easy1.png", "/assets/projects/easy2.png", "/assets/projects/easy3.png", "/assets/projects/easy4.png"],
+    link: "https://easybuy4me-backend.vercel.app",
     tech: [
       "React.js",
       "Node.js",
@@ -128,9 +127,9 @@ export const projects: Project[] = [
   {
     title: "Code Arena – Coding Challenge & Assessment Platform",
     description:
-      "A full-stack coding and assessment platform designed to help developers strengthen their programming skills through practical challenges, timed assessments, and competitive coding experiences. Features dedicated dashboards for administrators, instructors, students, and challenge participants, alongside question and challenge management, automated code evaluation, JavaScript and Python execution, coding competitions, and live leaderboards. Built to support structured learning, skill assessment, and competitive programming in one integrated environment.",
+      "A full-stack coding platform that enables developers to practise programming, complete timed assessments, and participate in competitive coding challenges. Features role-based dashboards, question and challenge management, automated evaluation, JavaScript and Python code execution, and live leaderboards.",
     image: "/assets/projects/code-arena.png",
-    images: ["/assets/projects/code-arena.png", "/cd1.png", "/cd2.png"],
+    images: ["/assets/projects/code-arena.png", "/assets/projects/cd1.png", "/assets/projects/cd2.png"],
     link: "https://code-campus-code-arena.vercel.app/",
     tech: [
       "React.js",
@@ -138,6 +137,7 @@ export const projects: Project[] = [
       "Express.js",
       "MySQL",
       "Tailwind CSS",
+      "Vercel",
     ],
     isPersonal: false,
   },

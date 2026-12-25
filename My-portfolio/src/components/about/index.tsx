@@ -172,8 +172,8 @@ const About = () => {
                 company="O2 Innovation Hub"
                 location="Lafia, Nigeria"
                 period="October 2026 – Present"
-                description="Developing and maintaining full-stack web applications, taking projects from concept and interface design through backend engineering, database integration, and deployment. Built Code Arena, a coding challenge and assessment platform with dedicated experiences for administrators, instructors, students, and public challenge participants. Implemented question and challenge management, timed coding assessments, automated evaluation, and an integrated code execution system supporting JavaScript and Python. Also developed EasyBuy4Me, a group-buying e-commerce platform featuring payment integration, purchasing group management, and order and delivery workflows."
-                techStack="React.js, Node.js, Express.js, MySQL, Sequelize, TiDB, Tailwind CSS, Paystack, Vercel"
+                description="Assigned to develop EasyBuy4Me, a full-stack group-buying e-commerce platform. Responsible for building its frontend and backend, implementing product and purchasing group management, developing member contribution and withdrawal workflows, integrating Paystack payments, and building order and delivery management features. Also developed role-based dashboards for administrators, group leaders, and members."
+                techStack="React.js, Node.js, Express.js, Sequelize, MySQL, TiDB Cloud, Tailwind CSS, Paystack, Cloudinary, Vercel"
                 delay={300}
               />
 
