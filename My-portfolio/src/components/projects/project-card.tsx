@@ -19,6 +19,8 @@ const ProjectCard = ({
   const images = project.images && project.images.length > 0 ? project.images : [project.image];
   const hasMultipleImages = images.length > 1;
   const [currentImage, setCurrentImage] = useState<number>(0);
+  // Phone screenshots need a taller frame on small screens than desktop ones
+  const [hasPortrait, setHasPortrait] = useState<boolean>(false);
 
   // Auto-play. The timer restarts whenever the slide changes,
   // so a manual click still gets the full interval.
@@ -59,7 +61,11 @@ const ProjectCard = ({
         transitionDelay: `${300 + (index * 150)}ms`
       }}
     >
-      <div className="relative h-[28rem] sm:h-[32rem] overflow-hidden bg-gradient-to-br from-gray-100 to-indigo-50 border-b border-gray-100">
+      <div
+        className={`relative ${
+          hasPortrait ? 'h-[27rem]' : 'h-72'
+        } sm:h-[32rem] overflow-hidden bg-gradient-to-br from-gray-100 to-indigo-50 border-b border-gray-100`}
+      >
         {/* Sliding track */}
         <div
           className="flex h-full transition-transform duration-700 ease-in-out motion-reduce:transition-none"
@@ -67,8 +73,15 @@ const ProjectCard = ({
         >
           {images.map((src, slideIndex) => (
             // Padding keeps badges, arrows and dots off the screenshot
-            <div key={src} className="w-full h-full flex-shrink-0 px-14 py-14">
-              <div className="relative w-full h-full">
+            <div key={src} className="w-full h-full flex-shrink-0 px-2 py-12 sm:px-14 sm:py-14">
+              {/* Tap or click to open the full-size image */}
+              <a
+                href={src}
+                target="_blank"
+                rel="noopener noreferrer"
+                tabIndex={slideIndex === currentImage ? 0 : -1}
+                className="relative block w-full h-full"
+              >
                 <Image
                   src={src}
                   alt={`${project.title} - screenshot ${slideIndex + 1}`}
@@ -76,8 +89,12 @@ const ProjectCard = ({
                   sizes="(max-width: 768px) 100vw, 50vw"
                   loading="eager"
                   className="object-contain drop-shadow-lg"
+                  onLoad={(e) => {
+                    const img = e.currentTarget;
+                    if (img.naturalHeight > img.naturalWidth) setHasPortrait(true);
+                  }}
                 />
-              </div>
+              </a>
             </div>
           ))}
         </div>
@@ -88,7 +105,7 @@ const ProjectCard = ({
               type="button"
               onClick={goToPrev}
               aria-label="Previous image"
-              className="absolute left-3 top-1/2 -translate-y-1/2 z-30 p-2 bg-white/80 backdrop-blur-sm rounded-full hover:bg-white transition-all duration-200 hover:scale-110 shadow-lg cursor-pointer"
+              className="hidden sm:block absolute left-3 top-1/2 -translate-y-1/2 z-30 p-2 bg-white/80 backdrop-blur-sm rounded-full hover:bg-white transition-all duration-200 hover:scale-110 shadow-lg cursor-pointer"
             >
               <ChevronLeft size={18} className="text-indigo-600" />
             </button>
@@ -96,7 +113,7 @@ const ProjectCard = ({
               type="button"
               onClick={goToNext}
               aria-label="Next image"
-              className="absolute right-3 top-1/2 -translate-y-1/2 z-30 p-2 bg-white/80 backdrop-blur-sm rounded-full hover:bg-white transition-all duration-200 hover:scale-110 shadow-lg cursor-pointer"
+              className="hidden sm:block absolute right-3 top-1/2 -translate-y-1/2 z-30 p-2 bg-white/80 backdrop-blur-sm rounded-full hover:bg-white transition-all duration-200 hover:scale-110 shadow-lg cursor-pointer"
             >
               <ChevronRight size={18} className="text-indigo-600" />
             </button>

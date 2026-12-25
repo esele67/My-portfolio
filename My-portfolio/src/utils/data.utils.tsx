@@ -125,24 +125,6 @@ export const projects: Project[] = [
   },
 
   {
-    title: "Code Arena – Coding Challenge & Assessment Platform",
-    description:
-      "A full-stack coding platform that enables developers to practise programming, complete timed assessments, and participate in competitive coding challenges. Features role-based dashboards, question and challenge management, automated evaluation, JavaScript and Python code execution, and live leaderboards.",
-    image: "/assets/projects/code-arena.png",
-    images: ["/assets/projects/code-arena.png", "/assets/projects/cd1.png", "/assets/projects/cd2.png"],
-    link: "https://code-campus-code-arena.vercel.app/",
-    tech: [
-      "React.js",
-      "Node.js",
-      "Express.js",
-      "MySQL",
-      "Tailwind CSS",
-      "Vercel",
-    ],
-    isPersonal: false,
-  },
-
-  {
     title: "Seed Faith Basic School Result Management Portal",
     description:
       "A production school-management platform handling everything from student records to result publishing. It runs distinct dashboards for administrators, form masters, principals, and parents, with automated result compilation, approval workflows, PDF report generation, and real-time announcements.",
@@ -150,6 +132,7 @@ export const projects: Project[] = [
     images: [
       "/assets/projects/admin.png",
       "/assets/projects/principal.png",
+      "/assets/projects/sf.png",
     ],
     link: "https://www.seedfaithbasicschool.com.ng/",
     tech: [
@@ -166,6 +149,24 @@ export const projects: Project[] = [
   },
 
   {
+    title: "Code Arena – Coding Challenge & Assessment Platform",
+    description:
+      "A full-stack coding platform that enables developers to practise programming, complete timed assessments, and participate in competitive coding challenges. Features role-based dashboards, question and challenge management, automated evaluation, JavaScript and Python code execution, and live leaderboards.",
+    image: "/assets/projects/code-arena.png",
+    images: ["/assets/projects/code-arena.png", "/assets/projects/cd1.png", "/assets/projects/cd2.png"],
+    link: "https://code-campus-code-arena.vercel.app/",
+    tech: [
+      "React.js",
+      "Node.js",
+      "Express.js",
+      "MySQL",
+      "Tailwind CSS",
+      "Vercel",
+    ],
+    isPersonal: true,
+  },
+
+  {
     title: "Water Delivery Management System",
     description:
       "Developed a water management system for a water delivery company to streamline delivery operations, track customer orders, and manage distribution activities, featuring a mobile frontend for customers and a web application for administrative management.",
@@ -174,27 +175,6 @@ export const projects: Project[] = [
     github: "https://github.com/esele67/H2O-app.git",
     tech: ["React.js", "React Native", "Node.js", "Express", "MongoDB"],
     isPersonal: false,
-  },
-
-  {
-    title: "School Management System",
-    description:
-      "A web-based platform that streamlines school administration by managing student registration, attendance tracking, and exam score computation, helping automate academic records and administrative workflows.",
-    image: "/assets/projects/ms.png",
-    link: "https://github.com/esele67/School_Management_System.git",
-    tech: ["Html", "Bootstrap", "Javascript", "PHP", "MySql"],
-    isPersonal: false,
-  },
-
-  {
-    title: "Student Performance Tracker AI system",
-    description:
-      "Designed and developed an intelligent student performance monitoring system that analyzes academic data to detect trends, predict risk levels, and generate visual performance reports.",
-    image: "/assets/projects/stu-web.png",
-    link: "https://student-performance-ai-prediction-analytics.streamlit.app/",
-    github: "https://github.com/esele67/student-performance-ai.git",
-    tech: ["Python"],
-    isPersonal: true,
   },
 
   {
