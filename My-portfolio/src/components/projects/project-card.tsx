@@ -59,24 +59,25 @@ const ProjectCard = ({
         transitionDelay: `${300 + (index * 150)}ms`
       }}
     >
-      <div className="relative h-64 overflow-hidden">
-        <div className="absolute inset-0 bg-gradient-to-t from-black/20 via-transparent to-transparent z-10 opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
-
+      <div className="relative h-[28rem] sm:h-[32rem] overflow-hidden bg-gradient-to-br from-gray-100 to-indigo-50 border-b border-gray-100">
         {/* Sliding track */}
         <div
           className="flex h-full transition-transform duration-700 ease-in-out motion-reduce:transition-none"
           style={{ transform: `translateX(-${currentImage * 100}%)` }}
         >
           {images.map((src, slideIndex) => (
-            <div key={src} className="w-full h-full flex-shrink-0 overflow-hidden">
-              <Image
-                src={src}
-                alt={`${project.title} - screenshot ${slideIndex + 1}`}
-                height={400}
-                width={400}
-                loading="eager"
-                className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
-              />
+            // Padding keeps badges, arrows and dots off the screenshot
+            <div key={src} className="w-full h-full flex-shrink-0 px-14 py-14">
+              <div className="relative w-full h-full">
+                <Image
+                  src={src}
+                  alt={`${project.title} - screenshot ${slideIndex + 1}`}
+                  fill
+                  sizes="(max-width: 768px) 100vw, 50vw"
+                  loading="eager"
+                  className="object-contain drop-shadow-lg"
+                />
+              </div>
             </div>
           ))}
         </div>
@@ -109,8 +110,8 @@ const ProjectCard = ({
                   aria-label={`Go to image ${slideIndex + 1}`}
                   className={`h-2 rounded-full transition-all duration-300 cursor-pointer ${
                     slideIndex === currentImage
-                      ? 'w-6 bg-white'
-                      : 'w-2 bg-white/60 hover:bg-white/80'
+                      ? 'w-6 bg-indigo-600'
+                      : 'w-2 bg-indigo-300 hover:bg-indigo-400'
                   }`}
                 />
               ))}
