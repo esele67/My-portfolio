@@ -115,7 +115,6 @@ export const projects: Project[] = [
       "Express.js",
       "Sequelize",
       "MySQL",
-      "TiDB Cloud",
       "Paystack",
       "Cloudinary",
       "Tailwind CSS",
